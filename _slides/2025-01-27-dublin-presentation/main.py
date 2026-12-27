@@ -61,7 +61,7 @@ def cleanup_figure(
     show_zaxes: bool = False,
 ) -> go.Figure:
     if margin is None:
-        margin = dict(l=0, r=0, t=0, b=0)
+        margin = {"l": 0, "r": 0, "t": 0, "b": 0}
 
     fig.update_layout(
         width=width,
@@ -70,11 +70,11 @@ def cleanup_figure(
     )
 
     fig.update_layout(
-        scene=dict(
-            xaxis=dict(visible=show_xaxes, backgroundcolor="rgba(0,0,0,0)"),
-            yaxis=dict(visible=show_yaxes, backgroundcolor="rgba(0,0,0,0)"),
-            zaxis=dict(visible=show_zaxes, backgroundcolor="rgba(0,0,0,0)"),
-        )
+        scene={
+            "xaxis": {"visible": show_xaxes, "backgroundcolor": "rgba(0,0,0,0)"},
+            "yaxis": {"visible": show_yaxes, "backgroundcolor": "rgba(0,0,0,0)"},
+            "zaxis": {"visible": show_zaxes, "backgroundcolor": "rgba(0,0,0,0)"},
+        }
     )
 
     return fig
@@ -91,9 +91,11 @@ def move_camera(
         np.asarray([distance, elevation, azimuth])
     ).tolist()
 
-    camera = dict(
-        up=dict(x=0, y=0, z=1), center=dict(x=0, y=0, z=0), eye=dict(x=x, y=y, z=z)
-    )
+    camera = {
+        "up": {"x": 0, "y": 0, "z": 1},
+        "center": {"x": 0, "y": 0, "z": 0},
+        "eye": {"x": x, "y": y, "z": z},
+    }
 
     fig.update_layout(scene_camera=camera)
 
@@ -114,8 +116,8 @@ def draw_triangle_edges(fig: go.Figure, *, scene: TriangleScene) -> go.Figure:
         edges,
         figure=fig,
         name="triangles",
-        marker=dict(size=0),
-        line=dict(color="white"),
+        marker={"size": 0},
+        line={"color": "white"},
         showlegend=False,
     )
 
@@ -276,8 +278,8 @@ class Main(Slide, m.MovingCameraScene):
                 jnp.array([rx.get_value(), 0.0, 1.5]),
             )
             self.fig = self.scene.plot(
-                tx_kwargs=dict(opacity=draw_tx.get_value()),
-                rx_kwargs=dict(opacity=draw_rx.get_value()),
+                tx_kwargs={"opacity": draw_tx.get_value()},
+                rx_kwargs={"opacity": draw_rx.get_value()},
                 showlegend=False,
             )
             draw_triangle_edges(self.fig, scene=self.scene)
@@ -285,12 +287,12 @@ class Main(Slide, m.MovingCameraScene):
             set_opacity(
                 self.fig,
                 opacity=opacity.get_value(),
-                selector=dict(type="mesh3d"),
+                selector={"type": "mesh3d"},
             )
             set_opacity(
                 self.fig,
                 opacity=triangles_opacity.get_value(),
-                selector=dict(type="scatter3d", name="triangles"),
+                selector={"type": "scatter3d", "name": "triangles"},
             )
             move_camera(
                 self.fig,
@@ -309,7 +311,7 @@ class Main(Slide, m.MovingCameraScene):
                     paths.plot(
                         figure=self.fig,
                         showlegend=False,
-                        marker=dict(size=0),
+                        marker={"size": 0},
                         opacity=draw_paths.get_value(),
                     )
             return self.fig

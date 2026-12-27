@@ -346,14 +346,22 @@ class Main(Slide, m.MovingCameraScene):
 
         ctx_bullets = bullets(
             [
-                "Radio waves propagate through complex environments "
-                "(cities, indoors, tunnels).",
-                "Ray tracing (RT) simulates individual ray paths between "
-                "transmitter and receiver.",
-                "Each path undergoes interactions: reflection, diffraction, "
-                "scattering.",
-                "RT provides site-specific channel models used for network "
-                "planning and 5G/6G design.",
+                (
+                    "Radio waves propagate through complex environments "
+                    "(cities, indoors, tunnels)."
+                ),
+                (
+                    "Ray tracing (RT) simulates individual ray paths between "
+                    "transmitter and receiver."
+                ),
+                (
+                    "Each path undergoes interactions: reflection, diffraction, "
+                    "scattering."
+                ),
+                (
+                    "RT provides site-specific channel models used for network "
+                    "planning and 5G/6G design."
+                ),
             ],
             width=42,
         )
@@ -411,12 +419,18 @@ class Main(Slide, m.MovingCameraScene):
 
         diff_bullets = bullets(
             [
-                "Differentiable RT allows computing gradients of any output "
-                "w.r.t. any input parameter.",
-                "Enables inverse problems: antenna placement, material "
-                "calibration, localization.",
-                "End-to-end optimization through the full RT pipeline "
-                "using automatic differentiation (AD).",
+                (
+                    "Differentiable RT allows computing gradients of any output "
+                    "w.r.t. any input parameter."
+                ),
+                (
+                    "Enables inverse problems: antenna placement, material "
+                    "calibration, localization."
+                ),
+                (
+                    "End-to-end optimization through the full RT pipeline "
+                    "using automatic differentiation (AD)."
+                ),
                 "Naturally integrates with machine learning frameworks.",
             ],
         )
@@ -507,8 +521,10 @@ class Main(Slide, m.MovingCameraScene):
             [
                 "Speed: tracing thousands to millions of ray path candidates.",
                 "Mixed interactions: handling reflection, diffraction, refraction, etc.",
-                "GPU constraints: avoiding branching, warp divergence, "
-                "and excessive memory.",
+                (
+                    "GPU constraints: avoiding branching, warp divergence, "
+                    "and excessive memory."
+                ),
                 "Differentiability: AD frameworks impose implementation constraints.",
             ],
             color=ACCENT,
@@ -1327,10 +1343,14 @@ class Main(Slide, m.MovingCameraScene):
 
         ml_res_bullets = bullets(
             [
-                "Significant speedup over iterative methods for large "
-                "numbers of path candidates.",
-                "Generalizes to unseen scene configurations "
-                "(within the same scene class).",
+                (
+                    "Significant speedup over iterative methods for large "
+                    "numbers of path candidates."
+                ),
+                (
+                    "Generalizes to unseen scene configurations "
+                    "(within the same scene class)."
+                ),
                 "Does not depend on EM properties.",
                 "Blind spots may suggest future work on hyperparameter fine-tuning.",
             ],
@@ -1370,11 +1390,15 @@ class Main(Slide, m.MovingCameraScene):
         fpt_bullets = bullets(
             [
                 "Unified formulation for reflection and diffraction paths.",
-                r"Parametrize each interaction with $\mathbf{x}_i = "
-                r"\mathbf{A}_i \mathbf{t}_i + \mathbf{b}_i$.",
+                (
+                    r"Parametrize each interaction with $\mathbf{x}_i = "
+                    r"\mathbf{A}_i \mathbf{t}_i + \mathbf{b}_i$."
+                ),
                 "Reflections: 2D parameter (surface coordinates).",
-                "Diffractions: 1D parameter (edge coordinate, one "
-                "column of A set to zero).",
+                (
+                    "Diffractions: 1D parameter (edge coordinate, one "
+                    "column of A set to zero)."
+                ),
                 "Same tensor shape for all interaction types → no branching on GPU.",
                 "Works with refraction too: problem remains convex.",
             ],
@@ -1445,14 +1469,22 @@ class Main(Slide, m.MovingCameraScene):
 
         bfgs_bullets = bullets(
             [
-                r"Quasi-Newton method: approximates Hessian using only "
-                r"gradient\\information.",
-                r"Direction: $\mathbf{p}_k = -\mathbf{B}_k"
-                r"\nabla L(\mathbf{T}_k)$.",
-                r"Update: $\mathbf{T}_{k+1} = \mathbf{T}_k + "
-                r"\alpha_k \mathbf{p}_k$.",
-                r"Fixed K iterations $\rightarrow$ uniform GPU kernel execution "
-                "(no early stopping).",
+                (
+                    r"Quasi-Newton method: approximates Hessian using only "
+                    r"gradient\\information."
+                ),
+                (
+                    r"Direction: $\mathbf{p}_k = -\mathbf{B}_k"
+                    r"\nabla L(\mathbf{T}_k)$."
+                ),
+                (
+                    r"Update: $\mathbf{T}_{k+1} = \mathbf{T}_k + "
+                    r"\alpha_k \mathbf{p}_k$."
+                ),
+                (
+                    r"Fixed K iterations $\rightarrow$ uniform GPU kernel execution "
+                    "(no early stopping)."
+                ),
             ],
             use_tex=True,
         )
@@ -1963,8 +1995,10 @@ class Main(Slide, m.MovingCameraScene):
             [
                 r"Reverse-mode AD stores all intermediate states $\rightarrow$ $\mathcal{O}(K)$ memory.",
                 "Unrolling $K$ iterations is expensive in memory and backward time.",
-                r"Implicit function theorem:\\use optimality condition "
-                "at the converged solution.",
+                (
+                    r"Implicit function theorem:\\use optimality condition "
+                    "at the converged solution."
+                ),
                 "Result: exact gradients without storing intermediate iterations.",
             ],
             use_tex=True,
@@ -2185,8 +2219,10 @@ class Main(Slide, m.MovingCameraScene):
         proud_bullets = bullets(
             [
                 "Every publication is accompanied with documented, open-source reproducible code",
-                "Created Manim Slides - an open-source tool for "
-                "animated presentations (used right now!).",
+                (
+                    "Created Manim Slides - an open-source tool for "
+                    "animated presentations (used right now!)."
+                ),
             ],
         )
         proud_bullets.next_to(proud_header, m.DOWN, buff=0.65).to_edge(

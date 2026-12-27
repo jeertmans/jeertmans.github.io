@@ -205,7 +205,7 @@ def cleanup_figure(
     show_zaxes: bool = False,
 ) -> go.Figure:
     if margin is None:
-        margin = dict(l=0, r=0, t=0, b=0)
+        margin = {"l": 0, "r": 0, "t": 0, "b": 0}
 
     fig.update_layout(
         width=width,
@@ -214,11 +214,11 @@ def cleanup_figure(
     )
 
     fig.update_layout(
-        scene=dict(
-            xaxis=dict(visible=show_xaxes, backgroundcolor="rgba(0,0,0,0)"),
-            yaxis=dict(visible=show_yaxes, backgroundcolor="rgba(0,0,0,0)"),
-            zaxis=dict(visible=show_zaxes, backgroundcolor="rgba(0,0,0,0)"),
-        )
+        scene={
+            "xaxis": {"visible": show_xaxes, "backgroundcolor": "rgba(0,0,0,0)"},
+            "yaxis": {"visible": show_yaxes, "backgroundcolor": "rgba(0,0,0,0)"},
+            "zaxis": {"visible": show_zaxes, "backgroundcolor": "rgba(0,0,0,0)"},
+        }
     )
 
     return fig
@@ -235,9 +235,11 @@ def move_camera(
         np.asarray([distance, elevation, azimuth])
     ).tolist()
 
-    camera = dict(
-        up=dict(x=0, y=0, z=1), center=dict(x=0, y=0, z=0), eye=dict(x=x, y=y, z=z)
-    )
+    camera = {
+        "up": {"x": 0, "y": 0, "z": 1},
+        "center": {"x": 0, "y": 0, "z": 0},
+        "eye": {"x": x, "y": y, "z": z},
+    }
 
     fig.update_scenes(camera=camera)
 

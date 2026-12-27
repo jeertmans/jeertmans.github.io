@@ -36,17 +36,17 @@ for theme, template in [("light", "plotly_white"), ("dark", "plotly_dark")]:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font_color="#d37e34",
-        scene=dict(
-            xaxis=dict(
-                backgroundcolor="rgba(0,0,0,0)",
-            ),
-            yaxis=dict(
-                backgroundcolor="rgba(0,0,0,0)",
-            ),
-            zaxis=dict(
-                backgroundcolor="rgba(0,0,0,0)",
-            ),
-        ),
+        scene={
+            "xaxis": {
+                "backgroundcolor": "rgba(0,0,0,0)",
+            },
+            "yaxis": {
+                "backgroundcolor": "rgba(0,0,0,0)",
+            },
+            "zaxis": {
+                "backgroundcolor": "rgba(0,0,0,0)",
+            },
+        },
     )
 
     templated_fig = pio.to_templated(fig)
