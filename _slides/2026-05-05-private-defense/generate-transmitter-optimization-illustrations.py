@@ -38,14 +38,10 @@ plt.rcParams.update(
 
 plt.rc(
     "text.latex",
-    preamble="\n".join(
-        [
-            r"\usepackage[english]{babel}",
-            r"\usepackage[T1]{fontenc}",
-            r"\usepackage[default]{droidsans}",
-            r"\usepackage[LGRgreek]{mathastext}",
-        ]
-    ),
+    preamble=r"""\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[default]{droidsans}
+\usepackage[LGRgreek]{mathastext}""",
 )
 
 
@@ -121,7 +117,7 @@ for frame, alpha in enumerate(alphas):
 
     local_scene.plot(
         ax,
-        objects_kwargs=dict(color="blue"),
+        objects_kwargs={"color": "blue"},
         transmitters_kwargs=transmitter_kwargs,
         receivers=False,
     )

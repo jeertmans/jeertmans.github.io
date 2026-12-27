@@ -27,14 +27,10 @@ plt.rcParams.update(
 
 plt.rc(
     "text.latex",
-    preamble="\n".join(
-        [
-            r"\usepackage[english]{babel}",
-            r"\usepackage[T1]{fontenc}",
-            r"\usepackage[default]{droidsans}",
-            r"\usepackage[LGRgreek]{mathastext}",
-        ]
-    ),
+    preamble=r"""\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[default]{droidsans}
+\usepackage[LGRgreek]{mathastext}""",
 )
 
 scene = Scene.square_scene_with_obstacle()
@@ -71,7 +67,7 @@ for order in [1, 2, 3]:
 
     scene.plot(
         ax,
-        objects_kwargs=dict(color="blue"),
+        objects_kwargs={"color": "blue"},
         transmitters=False,
         receivers=False,
     )

@@ -34,14 +34,10 @@ plt.rcParams.update(
 
 plt.rc(
     "text.latex",
-    preamble="\n".join(
-        [
-            r"\usepackage[english]{babel}",
-            r"\usepackage[T1]{fontenc}",
-            r"\usepackage[default]{droidsans}",
-            r"\usepackage[LGRgreek]{mathastext}",
-        ]
-    ),
+    preamble=r"""\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[default]{droidsans}
+\usepackage[LGRgreek]{mathastext}""",
 )
 
 
@@ -102,7 +98,7 @@ for filename, approx, alpha in variants:
 
     scene.plot(
         ax,
-        objects_kwargs=dict(color="blue"),
+        objects_kwargs={"color": "blue"},
         transmitters_kwargs=transmitter_kwargs,
         receivers=False,
     )
@@ -118,11 +114,11 @@ for filename, approx, alpha in variants:
     )
     scene.receivers["RX2"].plot(ax, **rx_kwargs)  # type: ignore[arg-type]
 
-    approx_kwargs = dict(
-        fun=received_power,
-        max_order=0,
-        approx=approx,
-    )
+    approx_kwargs = {
+        "fun": received_power,
+        "max_order": 0,
+        "approx": approx,
+    }
     if approx:
         approx_kwargs.update(function=sigmoid, alpha=alpha)
 

@@ -18,6 +18,7 @@ requires-python = ">=3.11"
 version = "0.1.0"
 
 [tool.ruff]
+extend-exclude = ["cv/rendercv"]
 extend-include = ["*.ipynb"]
 
 [tool.ruff.format]

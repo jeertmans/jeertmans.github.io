@@ -935,11 +935,10 @@ def find_first_intersection(P, d, segments):
         u = (-(A[0] - P[0]) * vy + (A[1] - P[1]) * vx) / D
         t = (dx * (A[1] - P[1]) - dy * (A[0] - P[0])) / D
 
-        if u > 1e-4 and 0.0 <= t <= 1.0:
-            if u < min_u:
-                min_u = u
-                best_Q = P + u * d
-                best_seg = seg
+        if u > 1e-4 and 0.0 <= t <= 1.0 and u < min_u:
+            min_u = u
+            best_Q = P + u * d
+            best_seg = seg
 
     if best_Q is not None:
         return best_Q, best_seg
@@ -4445,8 +4444,10 @@ class Main(Slide, m.MovingCameraScene):
         proud_bullets = bullets(
             [
                 "Every publication is accompanied with documented, open-source reproducible code",
-                "Created Manim Slides - an open-source tool for "
-                "animated presentations (used right now!).",
+                (
+                    "Created Manim Slides - an open-source tool for "
+                    "animated presentations (used right now!)."
+                ),
             ],
         )
         proud_bullets.next_to(proud_header, m.DOWN, buff=0.65).to_edge(
