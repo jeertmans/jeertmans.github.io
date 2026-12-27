@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
 cv:
   name: Jérome Eertmans
-  headline: Wireless Communications Research Intern at NVIDIA
+  headline: Postdoctoral Researcher & Teaching Assistant at UCLouvain
   location: Belgium
   email: jeertmans@icloud.com
   website: https://www.eertmans.com/
@@ -34,11 +34,6 @@ cv:
       - Graduated Magna Cum Laude.
 
     Experience:
-    - company: NVIDIA
-      position: Wireless Communications Research Intern
-      start_date: 2026-09
-      end_date: present
-      location: Remote, Belgium
     - company: UCLouvain
       position: Teaching Assistant
       start_date: 2021-09
@@ -47,12 +42,19 @@ cv:
       highlights:
       - 'Teaching duties (practical sessions, evaluation, ...): see list [here](https://eertmans.be/teaching/).'
       - Research on my Ph.D. subject under the supervision of Profs. Claude Oestges and Laurent Jacques.
+      - Master thesis supervision of students working on topics related to my Ph.D. subject.
+    - company: NVIDIA
+      position: Wireless Communications Research Intern
+      start_date: 2026-09
+      end_date: 2026-12
+      location: Remote, Belgium
+      summary: 3-month research internship in the Sionna team. *(Work submitted to ICMLCN 2027.)*
     - company: KDDI Research, Inc.
       position: Research Intern
       start_date: 2026-07
       end_date: 2026-09
       location: Fujimino, Saitama, Japan
-      summary: 'Conducted a 40.25 GHz indoor measurement campaign to evaluate LiDAR-based digital twins and calibrate mmWave propagation models using differentiable ray tracing. *(Work submitted to EuCAP 2027.)*'
+      summary: Conducted a 40.25 GHz indoor measurement campaign to evaluate LiDAR-based digital twins and calibrate mmWave propagation models using differentiable ray tracing. *(Work accepted at EuCAP 2027.)*
     - company: University of Bologna
       position: Visiting Researcher
       start_date: 2024-09
@@ -90,6 +92,13 @@ cv:
       summary: You may find an extended list of my projects and contributions on my [GitHub profile](https://github.com/jeertmans) or on the [projects page](https://eertmans.be/projects/) of my website.
 
     Publications:
+    - title: Radio Channel Modelling and Prediction
+      id: costinteractbook-chapter2
+      authors:
+      - 'Mate Boban (Ed.), Vittorio Degli-Esposti (Ed.); Contributor: **Jérome Eertmans**, *et al.*'
+      journal: 'Smart Radio Communications: Intelligence-Enabling Radio Communications for Seamless Inclusive Interactions, Chapter 2'
+      doi: 10.1108/978-1-80686-849-020261002
+      date: '2026-11-23'
     - title: Transform-Invariant Generative Ray Path Sampling for Efficient Radio Propagation Modeling
       id: npjwt2026
       authors:
@@ -99,9 +108,9 @@ cv:
       - Nicola Di Cicco
       - Laurent Jacques
       - Claude Oestges
-      journal: arXiv preprint, accepted for publication in npj Wireless Technology
-      url: https://arxiv.org/abs/2603.01655
-      date: '2026-03-02'
+      journal: npj Wireless Technology
+      doi: 10.1038/s44459-026-00094-3
+      date: '2026-11-02'
     - title: Fast, Differentiable, GPU-Accelerated Ray Tracing for Multiple Diffraction and Reflection Paths
       id: eucap2026
       authors:
@@ -215,22 +224,14 @@ cv:
       details: 6 years as a scout (Les Scouts) leader.
 
     Reviews:
-    - label: EuCAP
-      details: EuCAP 2026 (5 reviews)
+    - label: EurAAP
+      details: EuCAP 2026 (5 reviews), EuCAP 2027 (6 reviews)
     - label: IEEE
-      details: Access (5 reviews), Transactions on Vehicular Technology (7 reviews), Antennas and Wireless Propagation Letters (1 review), and Open Journal of the Communications Society (1 review)
+      details: Access (5 reviews), Transactions on Vehicular Technology (7 reviews), Antennas and Wireless Propagation Letters (1 review), and Open Journal of the Communications Society (1 review), VTC Spring 2026 (1 review)
     - label: Journal of Open Source Software
       details: 1 review (see [#9384](https://github.com/openjournals/joss-reviews/issues/9384))
     - label: Nature Partner Journals
       details: Wireless Technology (2 reviews)
-
-    Referees:
-    - label: Prof. Claude Oestges, UCLouvain
-      details: claude.oestges@uclouvain.be
-    - label: Prof. Laurent Jacques, UCLouvain
-      details: laurent.jacques@uclouvain.be
-    - label: Prof. Vittorio Degli-Esposti, University of Bologna
-      details: v.degliesposti@unibo.it
 
 design:
   theme: engineeringclassic

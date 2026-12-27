@@ -1,3 +1,17 @@
+- course: 'LEPL1502: Project II'
+  role: Teaching Assistant
+  time: 2026.S2
+  company: UCLouvain
+  location: Louvain-la-Neuve, Belgium
+  details: |
+    In charge of the practical sessions.
+- course: 'LELEC1101: Project I in electricity'
+  role: Teaching Assistant
+  time: 2026.S2
+  company: UCLouvain
+  location: Louvain-la-Neuve, Belgium
+  details: |
+    In charge of the practical sessions.
 - course: 'LELEC1101: Project I in electricity'
   role: Teaching Assistant
   time: 2026.S2

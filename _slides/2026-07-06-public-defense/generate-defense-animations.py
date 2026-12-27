@@ -249,7 +249,7 @@ def draw_active_paths(
                     y=pts[:, 1],
                     z=pts[:, 2],
                     mode="lines",
-                    line=dict(color=color, width=width),
+                    line={"color": color, "width": width},
                     showlegend=False,
                 )
             )
@@ -303,15 +303,19 @@ def get_camera_dict(
         (cam_center - C_val) * (s / R_val) if R_val != 0.0 else np.zeros(3)
     )
 
-    camera = dict(
-        up=dict(x=0, y=0, z=1),
-        center=dict(x=cam_center_norm[0], y=cam_center_norm[1], z=cam_center_norm[2]),
-        eye=dict(
-            x=cam_x + cam_center_norm[0],
-            y=cam_y + cam_center_norm[1],
-            z=new_eye_z + cam_center_norm[2],
-        ),
-    )
+    camera = {
+        "up": {"x": 0, "y": 0, "z": 1},
+        "center": {
+            "x": cam_center_norm[0],
+            "y": cam_center_norm[1],
+            "z": cam_center_norm[2],
+        },
+        "eye": {
+            "x": cam_x + cam_center_norm[0],
+            "y": cam_y + cam_center_norm[1],
+            "z": new_eye_z + cam_center_norm[2],
+        },
+    }
 
     return camera, s
 
@@ -439,7 +443,7 @@ def main():
         xmin_fixed, xmax_fixed = -10.0, 10.0
         ymin_fixed, ymax_fixed = -10.0, 10.0
         zmin_fixed, zmax_fixed = -10.0, 10.0
-        aspectratio_dict = dict(x=1.0, y=1.0, z=1.0)
+        aspectratio_dict = {"x": 1.0, "y": 1.0, "z": 1.0}
 
         for frame_idx in tqdm(frame_indices, desc="S1 Frames"):
             progress = min(1.0, frame_idx / ((num_frames - 1) // 2))
@@ -473,15 +477,24 @@ def main():
                         scene_camera=camera,
                         paper_bgcolor="rgba(0,0,0,0)",
                         plot_bgcolor="rgba(0,0,0,0)",
-                        margin=dict(l=0, r=0, t=0, b=0),
-                        scene=dict(
-                            aspectmode="manual",
-                            aspectratio=aspectratio_dict,
-                            xaxis=dict(visible=False, range=[xmin_fixed, xmax_fixed]),
-                            yaxis=dict(visible=False, range=[ymin_fixed, ymax_fixed]),
-                            zaxis=dict(visible=False, range=[zmin_fixed, zmax_fixed]),
-                            bgcolor="rgba(0,0,0,0)",
-                        ),
+                        margin={"l": 0, "r": 0, "t": 0, "b": 0},
+                        scene={
+                            "aspectmode": "manual",
+                            "aspectratio": aspectratio_dict,
+                            "xaxis": {
+                                "visible": False,
+                                "range": [xmin_fixed, xmax_fixed],
+                            },
+                            "yaxis": {
+                                "visible": False,
+                                "range": [ymin_fixed, ymax_fixed],
+                            },
+                            "zaxis": {
+                                "visible": False,
+                                "range": [zmin_fixed, zmax_fixed],
+                            },
+                            "bgcolor": "rgba(0,0,0,0)",
+                        },
                     )
                     fig.write_image(
                         seq_dir / f"S1_v{view_idx}_{frame_idx:03d}.png",
@@ -573,19 +586,28 @@ def main():
                         scene_camera=camera,
                         paper_bgcolor="rgba(0,0,0,0)",
                         plot_bgcolor="rgba(0,0,0,0)",
-                        margin=dict(l=0, r=0, t=0, b=0),
-                        scene=dict(
-                            aspectmode="manual",
-                            aspectratio=dict(
-                                x=s * 1.0,
-                                y=s * (R_y_0 / R_x_0),
-                                z=s * (R_z_fixed / R_x_0),
-                            ),
-                            xaxis=dict(visible=False, range=[xmin_fixed, xmax_fixed]),
-                            yaxis=dict(visible=False, range=[ymin_fixed, ymax_fixed]),
-                            zaxis=dict(visible=False, range=[zmin_fixed, zmax_fixed]),
-                            bgcolor="rgba(0,0,0,0)",
-                        ),
+                        margin={"l": 0, "r": 0, "t": 0, "b": 0},
+                        scene={
+                            "aspectmode": "manual",
+                            "aspectratio": {
+                                "x": s * 1.0,
+                                "y": s * (R_y_0 / R_x_0),
+                                "z": s * (R_z_fixed / R_x_0),
+                            },
+                            "xaxis": {
+                                "visible": False,
+                                "range": [xmin_fixed, xmax_fixed],
+                            },
+                            "yaxis": {
+                                "visible": False,
+                                "range": [ymin_fixed, ymax_fixed],
+                            },
+                            "zaxis": {
+                                "visible": False,
+                                "range": [zmin_fixed, zmax_fixed],
+                            },
+                            "bgcolor": "rgba(0,0,0,0)",
+                        },
                     )
                     fig.write_image(
                         seq_dir / f"S2_v{view_idx}_{frame_idx:03d}.png",
@@ -676,12 +698,12 @@ def main():
                             y=rx_arr[:, 1],
                             z=rx_arr[:, 2],
                             mode="markers",
-                            marker=dict(
-                                color="#00E5FF",
-                                size=8,
-                                symbol="circle",
-                                line=dict(color="#FFFFFF", width=1.5),
-                            ),
+                            marker={
+                                "color": "#00E5FF",
+                                "size": 8,
+                                "symbol": "circle",
+                                "line": {"color": "#FFFFFF", "width": 1.5},
+                            },
                             showlegend=False,
                         )
                     )
@@ -710,19 +732,28 @@ def main():
                         scene_camera=camera,
                         paper_bgcolor="rgba(0,0,0,0)",
                         plot_bgcolor="rgba(0,0,0,0)",
-                        margin=dict(l=0, r=0, t=0, b=0),
-                        scene=dict(
-                            aspectmode="manual",
-                            aspectratio=dict(
-                                x=s * 1.0,
-                                y=s * (R_y_0 / R_x_0),
-                                z=s * (R_z_fixed / R_x_0),
-                            ),
-                            xaxis=dict(visible=False, range=[xmin_fixed, xmax_fixed]),
-                            yaxis=dict(visible=False, range=[ymin_fixed, ymax_fixed]),
-                            zaxis=dict(visible=False, range=[zmin_fixed, zmax_fixed]),
-                            bgcolor="rgba(0,0,0,0)",
-                        ),
+                        margin={"l": 0, "r": 0, "t": 0, "b": 0},
+                        scene={
+                            "aspectmode": "manual",
+                            "aspectratio": {
+                                "x": s * 1.0,
+                                "y": s * (R_y_0 / R_x_0),
+                                "z": s * (R_z_fixed / R_x_0),
+                            },
+                            "xaxis": {
+                                "visible": False,
+                                "range": [xmin_fixed, xmax_fixed],
+                            },
+                            "yaxis": {
+                                "visible": False,
+                                "range": [ymin_fixed, ymax_fixed],
+                            },
+                            "zaxis": {
+                                "visible": False,
+                                "range": [zmin_fixed, zmax_fixed],
+                            },
+                            "bgcolor": "rgba(0,0,0,0)",
+                        },
                     )
                     fig.write_image(
                         seq_dir / f"S3_v{view_idx}_{frame_idx:03d}.png",
@@ -820,19 +851,28 @@ def main():
                         scene_camera=camera,
                         paper_bgcolor="rgba(0,0,0,0)",
                         plot_bgcolor="rgba(0,0,0,0)",
-                        margin=dict(l=0, r=0, t=0, b=0),
-                        scene=dict(
-                            aspectmode="manual",
-                            aspectratio=dict(
-                                x=s * 1.0,
-                                y=s * (R_y_0 / R_x_0),
-                                z=s * (R_z_fixed / R_x_0),
-                            ),
-                            xaxis=dict(visible=False, range=[xmin_fixed, xmax_fixed]),
-                            yaxis=dict(visible=False, range=[ymin_fixed, ymax_fixed]),
-                            zaxis=dict(visible=False, range=[zmin_fixed, zmax_fixed]),
-                            bgcolor="rgba(0,0,0,0)",
-                        ),
+                        margin={"l": 0, "r": 0, "t": 0, "b": 0},
+                        scene={
+                            "aspectmode": "manual",
+                            "aspectratio": {
+                                "x": s * 1.0,
+                                "y": s * (R_y_0 / R_x_0),
+                                "z": s * (R_z_fixed / R_x_0),
+                            },
+                            "xaxis": {
+                                "visible": False,
+                                "range": [xmin_fixed, xmax_fixed],
+                            },
+                            "yaxis": {
+                                "visible": False,
+                                "range": [ymin_fixed, ymax_fixed],
+                            },
+                            "zaxis": {
+                                "visible": False,
+                                "range": [zmin_fixed, zmax_fixed],
+                            },
+                            "bgcolor": "rgba(0,0,0,0)",
+                        },
                     )
                     fig.write_image(
                         seq_dir / f"S4_v{view_idx}_{frame_idx:03d}.png",
@@ -958,19 +998,28 @@ def main():
                         scene_camera=camera,
                         paper_bgcolor="rgba(0,0,0,0)",
                         plot_bgcolor="rgba(0,0,0,0)",
-                        margin=dict(l=0, r=0, t=0, b=0),
-                        scene=dict(
-                            aspectmode="manual",
-                            aspectratio=dict(
-                                x=s * 1.0,
-                                y=s * (R_y_0 / R_x_0),
-                                z=s * (R_z_fixed / R_x_0),
-                            ),
-                            xaxis=dict(visible=False, range=[xmin_fixed, xmax_fixed]),
-                            yaxis=dict(visible=False, range=[ymin_fixed, ymax_fixed]),
-                            zaxis=dict(visible=False, range=[zmin_fixed, zmax_fixed]),
-                            bgcolor="rgba(0,0,0,0)",
-                        ),
+                        margin={"l": 0, "r": 0, "t": 0, "b": 0},
+                        scene={
+                            "aspectmode": "manual",
+                            "aspectratio": {
+                                "x": s * 1.0,
+                                "y": s * (R_y_0 / R_x_0),
+                                "z": s * (R_z_fixed / R_x_0),
+                            },
+                            "xaxis": {
+                                "visible": False,
+                                "range": [xmin_fixed, xmax_fixed],
+                            },
+                            "yaxis": {
+                                "visible": False,
+                                "range": [ymin_fixed, ymax_fixed],
+                            },
+                            "zaxis": {
+                                "visible": False,
+                                "range": [zmin_fixed, zmax_fixed],
+                            },
+                            "bgcolor": "rgba(0,0,0,0)",
+                        },
                     )
                     fig.write_image(
                         seq_dir / f"S5bis_v{view_idx}_{frame_idx:03d}.png",
@@ -1018,19 +1067,28 @@ def main():
                         scene_camera=camera,
                         paper_bgcolor="rgba(0,0,0,0)",
                         plot_bgcolor="rgba(0,0,0,0)",
-                        margin=dict(l=0, r=0, t=0, b=0),
-                        scene=dict(
-                            aspectmode="manual",
-                            aspectratio=dict(
-                                x=s * 1.0,
-                                y=s * (R_y_0 / R_x_0),
-                                z=s * (R_z_fixed / R_x_0),
-                            ),
-                            xaxis=dict(visible=False, range=[xmin_fixed, xmax_fixed]),
-                            yaxis=dict(visible=False, range=[ymin_fixed, ymax_fixed]),
-                            zaxis=dict(visible=False, range=[zmin_fixed, zmax_fixed]),
-                            bgcolor="rgba(0,0,0,0)",
-                        ),
+                        margin={"l": 0, "r": 0, "t": 0, "b": 0},
+                        scene={
+                            "aspectmode": "manual",
+                            "aspectratio": {
+                                "x": s * 1.0,
+                                "y": s * (R_y_0 / R_x_0),
+                                "z": s * (R_z_fixed / R_x_0),
+                            },
+                            "xaxis": {
+                                "visible": False,
+                                "range": [xmin_fixed, xmax_fixed],
+                            },
+                            "yaxis": {
+                                "visible": False,
+                                "range": [ymin_fixed, ymax_fixed],
+                            },
+                            "zaxis": {
+                                "visible": False,
+                                "range": [zmin_fixed, zmax_fixed],
+                            },
+                            "bgcolor": "rgba(0,0,0,0)",
+                        },
                     )
                     fig.write_image(
                         seq_dir / f"S5_v{view_idx}_{frame_idx:03d}.png",

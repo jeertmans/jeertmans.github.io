@@ -118,7 +118,7 @@ class AudioReactiveNeon(m.Scene):
             wait=int(0.2 * sr / 512),
         )
 
-        peak_times = sorted(list(librosa.frames_to_time(peaks, sr=sr, hop_length=512)))
+        peak_times = sorted(librosa.frames_to_time(peaks, sr=sr, hop_length=512))
         # Only keep peaks that occur after t_start_ghost
         peak_times = [t for t in peak_times if t >= t_start_ghost]
 

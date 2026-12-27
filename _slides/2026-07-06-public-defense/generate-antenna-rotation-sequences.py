@@ -179,11 +179,11 @@ def main():
                     np.asarray([camera_distance, camera_elevation, camera_azimuth])
                 ).tolist()
 
-                camera = dict(
-                    up=dict(x=0, y=0, z=1),
-                    center=dict(x=0.0, y=0.0, z=0.0),
-                    eye=dict(x=cam_x, y=cam_y, z=cam_z),
-                )
+                camera = {
+                    "up": {"x": 0, "y": 0, "z": 1},
+                    "center": {"x": 0.0, "y": 0.0, "z": 0.0},
+                    "eye": {"x": cam_x, "y": cam_y, "z": cam_z},
+                }
 
                 fig.update_layout(
                     scene_camera=camera,
@@ -191,14 +191,14 @@ def main():
                     plot_bgcolor="rgba(0,0,0,0)",
                     width=800,
                     height=600,
-                    margin=dict(l=0, r=0, t=0, b=0),
-                    scene=dict(
-                        xaxis=dict(visible=False, range=[-1.0, 1.0]),
-                        yaxis=dict(visible=False, range=[-1.0, 1.0]),
-                        zaxis=dict(visible=False, range=[-1.0, 1.0]),
-                        aspectmode="cube",
-                        bgcolor="rgba(0,0,0,0)",
-                    ),
+                    margin={"l": 0, "r": 0, "t": 0, "b": 0},
+                    scene={
+                        "xaxis": {"visible": False, "range": [-1.0, 1.0]},
+                        "yaxis": {"visible": False, "range": [-1.0, 1.0]},
+                        "zaxis": {"visible": False, "range": [-1.0, 1.0]},
+                        "aspectmode": "cube",
+                        "bgcolor": "rgba(0,0,0,0)",
+                    },
                 )
 
                 # Save frame image
