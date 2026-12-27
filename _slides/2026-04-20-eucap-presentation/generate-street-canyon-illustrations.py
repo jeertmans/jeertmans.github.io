@@ -31,19 +31,19 @@ differt_scene = TriangleScene.load_xml(file)
 
 set_backend("plotly")
 
-mesh_kwargs = dict(
-    flatshading=True,
-    lighting=dict(
-        ambient=0.4,
-        diffuse=0.7,
-        fresnel=0.1,
-        specular=0.1,
-        roughness=0.1,
-        facenormalsepsilon=1e-15,
-        vertexnormalsepsilon=1e-15,
-    ),
-    lightposition=dict(x=1000, y=1000, z=1000),
-)
+mesh_kwargs = {
+    "flatshading": True,
+    "lighting": {
+        "ambient": 0.4,
+        "diffuse": 0.7,
+        "fresnel": 0.1,
+        "specular": 0.1,
+        "roughness": 0.1,
+        "facenormalsepsilon": 1e-15,
+        "vertexnormalsepsilon": 1e-15,
+    },
+    "lightposition": {"x": 1000, "y": 1000, "z": 1000},
+}
 
 
 def draw_tx_rx_on_plotly_fig(fig: go.Figure, tx: np.ndarray, rx: np.ndarray):
@@ -53,9 +53,9 @@ def draw_tx_rx_on_plotly_fig(fig: go.Figure, tx: np.ndarray, rx: np.ndarray):
             y=[tx[1]],
             z=[tx[2]],
             mode="markers+text",
-            marker=dict(color="black", size=6, symbol="x"),
+            marker={"color": "black", "size": 6, "symbol": "x"},
             text=["TX"],
-            textfont=dict(color="black", size=30, family="Libertinus Serif"),
+            textfont={"color": "black", "size": 30, "family": "Libertinus Serif"},
             showlegend=False,
         )
     )
@@ -65,9 +65,9 @@ def draw_tx_rx_on_plotly_fig(fig: go.Figure, tx: np.ndarray, rx: np.ndarray):
             y=[rx[1]],
             z=[rx[2]],
             mode="markers+text",
-            marker=dict(color="black", size=6, symbol="x"),
+            marker={"color": "black", "size": 6, "symbol": "x"},
             text=["RX"],
-            textfont=dict(color="black", size=30, family="Libertinus Serif"),
+            textfont={"color": "black", "size": 30, "family": "Libertinus Serif"},
             showlegend=False,
         )
     )
@@ -182,7 +182,7 @@ def draw_sionna_paths_on_plotly_fig(
             y=y,
             z=z,
             mode="lines",
-            line=dict(color=color, width=4),
+            line={"color": color, "width": 4},
             opacity=opacity,
             showlegend=False,
         )
@@ -200,18 +200,18 @@ def save_fig(
     fig.update_scenes(xaxis_visible=False, yaxis_visible=False, zaxis_visible=False)
     azim_rad = np.deg2rad(azim)
     elev_rad = np.deg2rad(elev)
-    camera = dict(
-        eye=dict(
-            x=float(dist * np.cos(elev_rad) * np.cos(azim_rad)),
-            y=float(dist * np.cos(elev_rad) * np.sin(azim_rad)),
-            z=float(dist * np.sin(elev_rad)),
-        )
-    )
+    camera = {
+        "eye": {
+            "x": float(dist * np.cos(elev_rad) * np.cos(azim_rad)),
+            "y": float(dist * np.cos(elev_rad) * np.sin(azim_rad)),
+            "z": float(dist * np.sin(elev_rad)),
+        }
+    }
     fig.update_layout(
         scene_camera=camera,
         width=1600,
         height=1200,
-        margin=dict(t=0, r=0, l=0, b=0),
+        margin={"t": 0, "r": 0, "l": 0, "b": 0},
         paper_bgcolor="rgba(0,0,0,0)",
     )
     fig_bytes = fig.to_image(format="png", scale=2)

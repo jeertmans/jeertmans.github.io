@@ -30,14 +30,10 @@ plt.rcParams.update(
 
 plt.rc(
     "text.latex",
-    preamble="\n".join(
-        [
-            r"\usepackage[english]{babel}",
-            r"\usepackage[T1]{fontenc}",
-            r"\usepackage[default]{droidsans}",
-            r"\usepackage[LGRgreek]{mathastext}",
-        ]
-    ),
+    preamble=r"""\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[default]{droidsans}
+\usepackage[LGRgreek]{mathastext}""",
 )
 
 annotate_kwargs = {

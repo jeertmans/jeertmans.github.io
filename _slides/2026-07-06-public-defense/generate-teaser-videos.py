@@ -101,18 +101,18 @@ def _move_camera(
     x, y, z = spherical_to_cartesian(
         np.asarray([distance, elevation, azimuth])
     ).tolist()
-    up_vec = dict(
-        x=-np.cos(elevation) * np.cos(azimuth),
-        y=-np.cos(elevation) * np.sin(azimuth),
-        z=np.sin(elevation),
-    )
+    up_vec = {
+        "x": -np.cos(elevation) * np.cos(azimuth),
+        "y": -np.cos(elevation) * np.sin(azimuth),
+        "z": np.sin(elevation),
+    }
 
     fig.update_layout(
-        scene_camera=dict(
-            up=up_vec,
-            center=dict(x=0, y=0, z=0),
-            eye=dict(x=x, y=y, z=z),
-        )
+        scene_camera={
+            "up": up_vec,
+            "center": {"x": 0, "y": 0, "z": 0},
+            "eye": {"x": x, "y": y, "z": z},
+        }
     )
     return fig
 
@@ -124,16 +124,16 @@ def _cleanup_figure(
     fig.update_layout(
         width=width,
         height=height,
-        margin=dict(l=0, r=0, t=0, b=0),
+        margin={"l": 0, "r": 0, "t": 0, "b": 0},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         showlegend=False,
-        scene=dict(
-            xaxis=dict(visible=False, backgroundcolor="rgba(0,0,0,0)"),
-            yaxis=dict(visible=False, backgroundcolor="rgba(0,0,0,0)"),
-            zaxis=dict(visible=False, backgroundcolor="rgba(0,0,0,0)"),
-            bgcolor="rgba(0,0,0,0)",
-        ),
+        scene={
+            "xaxis": {"visible": False, "backgroundcolor": "rgba(0,0,0,0)"},
+            "yaxis": {"visible": False, "backgroundcolor": "rgba(0,0,0,0)"},
+            "zaxis": {"visible": False, "backgroundcolor": "rgba(0,0,0,0)"},
+            "bgcolor": "rgba(0,0,0,0)",
+        },
     )
     return fig
 
@@ -727,7 +727,7 @@ class Basics(m.MovingCameraScene):
                         y=[tx_marker_pos[1]],
                         z=[tx_marker_pos[2]],
                         mode="markers",
-                        marker=dict(color=BS_HEX, size=10, symbol="circle"),
+                        marker={"color": BS_HEX, "size": 10, "symbol": "circle"},
                         showlegend=False,
                     )
                 )
@@ -740,7 +740,7 @@ class Basics(m.MovingCameraScene):
                             y=[rx_pos[1]],
                             z=[rx_pos[2]],
                             mode="markers",
-                            marker=dict(color=UE_HEX, size=8, symbol="circle"),
+                            marker={"color": UE_HEX, "size": 8, "symbol": "circle"},
                             showlegend=False,
                         )
                     )
@@ -754,7 +754,7 @@ class Basics(m.MovingCameraScene):
                                 y=pts[:, 1],
                                 z=pts[:, 2],
                                 mode="lines",
-                                line=dict(color=color, width=4),
+                                line={"color": color, "width": 4},
                                 showlegend=False,
                             )
                         )

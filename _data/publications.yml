@@ -1,3 +1,20 @@
+- title: 'Smart Radio Communications: Intelligence-Enabling Radio Communications for Seamless Inclusive Interactions - Chapter 2: Radio Channel Modelling and Prediction'
+  id: costinteractbook-chapter2
+  date: 2026-11-23
+  tags:
+  - Book chapter
+  bibtex: /assets/publications/costinteractbook-chapter2.bib
+  doi: 10.1108/978-1-80686-849-020261002
+- title: Transform-Invariant Generative Ray Path Sampling for Efficient Radio Propagation Modeling
+  id: npjwt2026
+  date: 2026-11-02
+  tags:
+  - Journal
+  - Paper
+  download: /assets/publications/npjwt2026-paper.pdf
+  arxiv: https://arxiv.org/abs/2603.01655
+  bibtex: /assets/publications/npjwt2026-paper.bib
+  doi: 10.1038/s44459-026-00094-3
 - title: Ph.D. thesis - Differentiable Ray Tracing for Radio Propagation Modeling
   id: phdthesis2026
   date: 2026-07-06
@@ -5,16 +22,6 @@
   - Thesis
   download: https://hdl.handle.net/2078.5/278727
   bibtex: /assets/publications/phdthesis2026.bib
-- title: Preprint - Transform-Invariant Generative Ray Path Sampling for Efficient Radio Propagation Modeling
-  id: npjwt2026
-  date: 2026-03-02
-  tags:
-  - Journal
-  - Paper
-  - Preprint
-  download: /assets/publications/npjwt2026-paper.pdf
-  arxiv: https://arxiv.org/abs/2603.01655
-  bibtex: /assets/publications/npjwt2026-paper.bib
 - title: EuCAP 2026 - Fast, Differentiable, GPU-Accelerated Ray Tracing for Multiple Diffraction and Reflection Paths
   id: eucap2026
   date: 2026-08-11
